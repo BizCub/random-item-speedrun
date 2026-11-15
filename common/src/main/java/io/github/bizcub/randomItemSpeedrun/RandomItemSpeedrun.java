@@ -74,8 +74,10 @@ public class RandomItemSpeedrun {
 
     private static void fillItemsList(RemovableItems items) {
         allItemsId.clear();
-        BuiltInRegistries.ITEM.stream().toList().forEach(item ->
-                allItemsId.add(Utils.getIdFromItemStack(item.getDefaultInstance())));
+        BuiltInRegistries.ITEM.forEach(item -> {
+            Identifier id = BuiltInRegistries.ITEM.getKey(item);
+            allItemsId.add(id.getNamespace().equals("minecraft") ? id.getPath() : id.toString());
+        });
 
         allItemsId.removeIf(id -> items.equalItems().contains(Identifier.parse(id).getPath()));
         for (String item : items.containItems())

@@ -14,7 +14,7 @@ public class SimpleConfigMain implements ConfigMain {
     }
 
     public static void init() {
-        ConfigMain.set(getInstance().onSave(config -> {
+        ConfigMain.set(getInstance().onChange(config -> {
             RandomItemSpeedrun.setDifficulty();
             RandomItemSpeedrun.removeDuplicateItems();
         }).get());
