@@ -1,24 +1,20 @@
 package io.github.bizcub.randomItemSpeedrun.client.gui;
 
-import io.github.bizcub.randomItemSpeedrun.client.mixin.PictureInPictureRendererAccessor;
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.renderpearl.api.textures.FilterMode;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
-import com.mojang.blaze3d.vertex.PoseStack;
+import io.github.bizcub.randomItemSpeedrun.client.mixin.PictureInPictureRendererAccessor;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.gui.render.pip.PictureInPictureRenderer;
-
-import net.minecraft.client.renderer.SubmitNodeStorage;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.state.gui.BlitRenderState;
 import net.minecraft.client.renderer.state.gui.GuiRenderState;
-import net.minecraft.client.renderer.RenderPipelines;
-
-import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.feature.FeatureRenderDispatcher;
-import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.ARGB;
 
@@ -29,7 +25,7 @@ public class ScaledItemPIPRenderer extends PictureInPictureRenderer<ScaledItemRe
     }
 
     @Override
-    protected void renderToTexture(ScaledItemRenderState state, PoseStack poseStack , SubmitNodeCollector submitNodeCollector) {
+    protected void renderToTexture(ScaledItemRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector) {
         poseStack.scale(1.0F, -1.0F, -1.0F);
 
         ItemStackRenderState itemState = state.itemStackRenderState();
@@ -49,7 +45,7 @@ public class ScaledItemPIPRenderer extends PictureInPictureRenderer<ScaledItemRe
         if (textureView == null) return;
 
         float alpha = state.alpha();
-        int intAlpha = Math.min(255, Math.max(0, (int) (alpha * 255)));
+        int intAlpha = Math.clamp((int) (alpha * 255), 0, 255);
 
         int r = (int) (255 * alpha);
         int g = (int) (255 * alpha);
@@ -57,7 +53,7 @@ public class ScaledItemPIPRenderer extends PictureInPictureRenderer<ScaledItemRe
         int color = ARGB.color(intAlpha, r, g, b);
 
         guiRenderState.addBlitToCurrentLayer(new BlitRenderState(
-                RenderPipelines.GUI_TEXTURED_PREMULTIPLIED_ALPHA,
+                GuiPipeline.TEXTURED_PREMULTIPLIED_ALPHA,
                 TextureSetup.singleTexture(textureView, RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR)),
                 state.pose(),
                 (int) state.renderX0(),

@@ -5,9 +5,9 @@ import io.github.bizcub.randomItemSpeedrun.util.Utils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -28,7 +28,7 @@ public class SpeedrunEntry extends ObjectSelectionList.Entry<SpeedrunEntry> {
         Identifier inProgress = Identifier.withDefaultNamespace("statistics/item_crafted");
 
         graphics.blitSprite(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
 
                 switch (this.speedrun.isSuccess()) {
                     case SUCCESS -> accept;
@@ -66,8 +66,8 @@ public class SpeedrunEntry extends ObjectSelectionList.Entry<SpeedrunEntry> {
     }
 
     @Override
-    public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
-        render(graphics, this.getY(), this.getWidth(), this.getHeight(), mouseX, mouseY);
+    public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
+        render(graphics, this.getY(), this.getWidth(), this.getHeight(), graphics.mouseX(), graphics.mouseY());
     }
 
     @Override

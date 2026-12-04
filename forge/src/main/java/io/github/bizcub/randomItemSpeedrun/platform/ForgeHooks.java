@@ -2,8 +2,8 @@ package io.github.bizcub.randomItemSpeedrun.platform;
 
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.fml.ModList;
+import net.minecraftforge.network.PacketDistributor;
 
 public class ForgeHooks implements PlatformHooks {
 

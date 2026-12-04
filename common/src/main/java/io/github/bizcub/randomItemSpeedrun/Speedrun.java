@@ -1,11 +1,10 @@
 package io.github.bizcub.randomItemSpeedrun;
 
+import io.github.bizcub.randomItemSpeedrun.util.Utils;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.ByIdMap;
-
-import io.github.bizcub.randomItemSpeedrun.util.Utils;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.function.IntFunction;

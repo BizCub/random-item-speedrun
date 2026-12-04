@@ -25,7 +25,7 @@ public class SpeedrunInfoEntry extends ObjectSelectionList.Entry<SpeedrunInfoEnt
     }
 
     @Override
-    public void extractContent(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean bl, float f) {
+    public void extractContent(GuiGraphicsExtractor guiGraphics, boolean hovered) {
         render(guiGraphics, this.getY(), this.getWidth(), this.getHeight());
     }
 

@@ -1,5 +1,6 @@
 package io.github.bizcub.randomItemSpeedrun.client;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import io.github.bizcub.randomItemSpeedrun.Game;
 import io.github.bizcub.randomItemSpeedrun.Speedrun;
 import io.github.bizcub.randomItemSpeedrun.client.config.ConfigClient;
@@ -7,7 +8,6 @@ import io.github.bizcub.randomItemSpeedrun.client.config.ConfigHelperClient;
 import io.github.bizcub.randomItemSpeedrun.network.ChangeGameStatusPayloadC2S;
 import io.github.bizcub.randomItemSpeedrun.util.Constants;
 import io.github.bizcub.randomItemSpeedrun.util.Utils;
-import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;

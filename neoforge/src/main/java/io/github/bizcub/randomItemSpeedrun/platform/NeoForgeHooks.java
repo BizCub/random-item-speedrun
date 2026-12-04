@@ -2,8 +2,8 @@ package io.github.bizcub.randomItemSpeedrun.platform;
 
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 public class NeoForgeHooks implements PlatformHooks {
     public static final NeoForgeHooks INSTANCE = new NeoForgeHooks();

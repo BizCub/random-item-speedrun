@@ -3,7 +3,8 @@ package io.github.bizcub.randomItemSpeedrun.config;
 import io.github.bizcub.randomItemSpeedrun.RandomItemSpeedrun;
 import io.github.bizcub.randomItemSpeedrun.util.Constants;
 import io.github.bizcub.simpleConfigLib.autoconfig.ConfigHolder;
-import io.github.bizcub.simpleConfigLib.autoconfig.annotation.*;
+import io.github.bizcub.simpleConfigLib.autoconfig.annotation.AutoConfig;
+import io.github.bizcub.simpleConfigLib.autoconfig.annotation.Tooltip;
 
 @AutoConfig(name = Constants.MOD_ID, fileName = Constants.MOD_ID + "/" + SimpleConfigMain.CONFIG_FILE, translate = true)
 public class SimpleConfigMain implements ConfigMain {

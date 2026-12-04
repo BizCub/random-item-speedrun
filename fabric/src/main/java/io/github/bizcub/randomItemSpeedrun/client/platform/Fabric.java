@@ -1,5 +1,7 @@
 package io.github.bizcub.randomItemSpeedrun.client.platform;
 
+import com.terraformersmc.modmenu.api.ConfigScreenFactory;
+import com.terraformersmc.modmenu.api.ModMenuApi;
 import io.github.bizcub.randomItemSpeedrun.client.RandomItemSpeedrunClient;
 import io.github.bizcub.randomItemSpeedrun.client.config.ConfigHelperClient;
 import io.github.bizcub.randomItemSpeedrun.client.gui.GameStartScreen;
@@ -9,11 +11,8 @@ import io.github.bizcub.randomItemSpeedrun.network.HUDPayloadS2C;
 import io.github.bizcub.randomItemSpeedrun.network.SoundPayloadS2C;
 import io.github.bizcub.randomItemSpeedrun.network.SpeedrunsPayloadS2C;
 import io.github.bizcub.randomItemSpeedrun.util.Utils;
-import com.terraformersmc.modmenu.api.ConfigScreenFactory;
-import com.terraformersmc.modmenu.api.ModMenuApi;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.PictureInPictureRendererRegistry;
@@ -41,10 +40,7 @@ public class Fabric implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(HUDPayloadS2C.TYPE, (payload, context) ->
                 context.client().execute(() -> RandomItemSpeedrunClient.game.update(payload.isStart(), payload.itemStack(), payload.time())));
 
-        HudElementRegistry.addLast(Utils.getIdentifier("hud"),
-
-                (graphics, deltaTracker) ->
-                        RandomItemSpeedrunClient.renderHud(graphics));
+        HudElementRegistry.addLast(Utils.getIdentifier("hud"), RandomItemSpeedrunClient::renderHud);
 
         PictureInPictureRendererRegistry.register(ctx -> new ScaledItemPIPRenderer());
 

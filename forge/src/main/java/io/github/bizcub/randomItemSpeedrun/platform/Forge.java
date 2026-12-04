@@ -1,23 +1,22 @@
 package io.github.bizcub.randomItemSpeedrun.platform;
 
-import io.github.bizcub.randomItemSpeedrun.client.RandomItemSpeedrunClient;
 import io.github.bizcub.randomItemSpeedrun.RandomItemSpeedrun;
+import io.github.bizcub.randomItemSpeedrun.client.RandomItemSpeedrunClient;
 import io.github.bizcub.randomItemSpeedrun.network.*;
 import io.github.bizcub.randomItemSpeedrun.util.Constants;
 import io.github.bizcub.randomItemSpeedrun.util.Utils;
 import net.minecraft.client.Minecraft;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
-import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 import net.minecraftforge.fml.loading.FMLEnvironment;
-
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraftforge.network.Channel;
 import net.minecraftforge.network.ChannelBuilder;
 
@@ -61,7 +60,7 @@ public class Forge {
                             if (RandomItemSpeedrun.game.isStarted()) {
                                 players.forEach(p -> {
                                     RandomItemSpeedrun.sendAnimationS2C(p);
-                                    RandomItemSpeedrun.sendSoundS2C(p, SoundEvents.UI_TOAST_IN);
+                                    RandomItemSpeedrun.sendSoundS2C(p, SoundEvents.UI_TOAST_IN.value());
                                 });
                             }
                         });

@@ -1,7 +1,7 @@
 package io.github.bizcub.randomItemSpeedrun.platform;
 
-import io.github.bizcub.randomItemSpeedrun.client.RandomItemSpeedrunClient;
 import io.github.bizcub.randomItemSpeedrun.RandomItemSpeedrun;
+import io.github.bizcub.randomItemSpeedrun.client.RandomItemSpeedrunClient;
 import io.github.bizcub.randomItemSpeedrun.network.*;
 import io.github.bizcub.randomItemSpeedrun.util.Constants;
 import net.minecraft.client.Minecraft;
@@ -49,7 +49,7 @@ public class NeoForge {
 
                     if (RandomItemSpeedrun.game.isStarted()) {
                         PacketDistributor.sendToAllPlayers(new AnimationPayloadS2C(RandomItemSpeedrun.game.getItemStack()));
-                        PacketDistributor.sendToAllPlayers(new SoundPayloadS2C(SoundEvents.UI_TOAST_IN));
+                        PacketDistributor.sendToAllPlayers(new SoundPayloadS2C(SoundEvents.UI_TOAST_IN.value()));
                     }
                 })
         );

@@ -35,7 +35,7 @@ public class Fabric implements ModInitializer {
                     if (RandomItemSpeedrun.game.isStarted()) {
                         context.server().getPlayerList().getPlayers().forEach(serverPlayer -> {
                             RandomItemSpeedrun.sendAnimationS2C(serverPlayer);
-                            RandomItemSpeedrun.sendSoundS2C(serverPlayer, SoundEvents.UI_TOAST_IN);
+                            RandomItemSpeedrun.sendSoundS2C(serverPlayer, SoundEvents.UI_TOAST_IN.value());
                         });
                     }
                 })

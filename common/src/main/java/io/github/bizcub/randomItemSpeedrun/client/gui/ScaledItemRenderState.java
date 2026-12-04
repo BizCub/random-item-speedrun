@@ -1,10 +1,9 @@
 package io.github.bizcub.randomItemSpeedrun.client.gui;
 
 import net.minecraft.client.gui.navigation.ScreenRectangle;
-import net.minecraft.client.renderer.state.gui.pip.PictureInPictureRenderState;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
+import net.minecraft.client.renderer.state.gui.pip.PictureInPictureRenderState;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Matrix3x2f;
 
 public record ScaledItemRenderState(
         ItemStackRenderState itemStackRenderState,

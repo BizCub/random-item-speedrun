@@ -29,7 +29,7 @@ public class ScaledItemDisplayWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         var itemStackRenderState = new ItemStackRenderState();
         Minecraft mc = Minecraft.getInstance();
 
