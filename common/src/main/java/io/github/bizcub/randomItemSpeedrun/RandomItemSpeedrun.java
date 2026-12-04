@@ -65,13 +65,7 @@ public class RandomItemSpeedrun {
     }
 
     public static void setDifficulty() {
-        switch (ConfigMain.get().difficulty()) {
-            case EASY -> fillItemsList(Constants.notEasyItems());
-            case NORMAL -> fillItemsList(Constants.notMediumItems());
-            case HARD -> fillItemsList(Constants.notHardItems());
-            case HARDCORE -> fillItemsList(Constants.impossibleItems());
-            default -> {}
-        }
+        fillItemsList(Constants.excludedItemsFor(ConfigMain.get().difficulty()));
     }
 
     private static void fillItemsList(RemovableItems items) {
