@@ -19,7 +19,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterPictureInPictureRenderersEvent;
-import net.neoforged.neoforge.client.event.RenderGuiEvent;
+import net.neoforged.neoforge.client.event.RenderHudEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
@@ -51,7 +51,7 @@ public class NeoForge {
     }
 
     @SubscribeEvent
-    public static void onRenderGuiPost(RenderGuiEvent.Post event) {
+    public static void onRenderHudPost(RenderHudEvent.Post event) {
         RandomItemSpeedrunClient.renderHud(event.getGuiGraphics());
     }
 
