@@ -1,4 +1,4 @@
-package io.github.bizcub.randomItemSpeedrun.client.platform;
+package io.github.bizcub.randomItemSpeedrun.forge.client;
 
 import io.github.bizcub.randomItemSpeedrun.client.RandomItemSpeedrunClient;
 import io.github.bizcub.randomItemSpeedrun.client.config.ConfigHelperClient;
@@ -21,7 +21,7 @@ import net.minecraftforge.network.PacketDistributor;
 public class Forge {
 
     public static void init() {
-        RandomItemSpeedrunClient.init(payload -> io.github.bizcub.randomItemSpeedrun.platform.Forge.CHANNEL.send(payload, PacketDistributor.SERVER.noArg()));
+        RandomItemSpeedrunClient.init(payload -> io.github.bizcub.randomItemSpeedrun.forge.Forge.CHANNEL.send(payload, PacketDistributor.SERVER.noArg()));
         ModLoadingContext.get().registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class, () ->
                 new ConfigScreenHandler.ConfigScreenFactory((minecraft, parent) -> ConfigHelperClient.getScreen(parent)));
     }

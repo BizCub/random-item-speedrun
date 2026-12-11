@@ -1,10 +1,11 @@
-package io.github.bizcub.randomItemSpeedrun.platform;
+package io.github.bizcub.randomItemSpeedrun.forge;
 
 import io.github.bizcub.randomItemSpeedrun.RandomItemSpeedrun;
 import io.github.bizcub.randomItemSpeedrun.client.RandomItemSpeedrunClient;
 import io.github.bizcub.randomItemSpeedrun.network.*;
 import io.github.bizcub.randomItemSpeedrun.util.Constants;
 import io.github.bizcub.randomItemSpeedrun.util.Utils;
+import io.github.bizcub.randomItemSpeedrun.platform.PlatformHooks;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
@@ -73,7 +74,7 @@ public class Forge {
         RandomItemSpeedrun.init();
 
         if (FMLEnvironment.dist.isClient()) {
-            io.github.bizcub.randomItemSpeedrun.client.platform.Forge.init();
+            io.github.bizcub.randomItemSpeedrun.forge.client.Forge.init();
         }
     }
 

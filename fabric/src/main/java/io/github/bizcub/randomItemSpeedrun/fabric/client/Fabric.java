@@ -1,4 +1,4 @@
-package io.github.bizcub.randomItemSpeedrun.client.platform;
+package io.github.bizcub.randomItemSpeedrun.fabric.client;
 
 import com.terraformersmc.modmenu.api.ConfigScreenFactory;
 import com.terraformersmc.modmenu.api.ModMenuApi;

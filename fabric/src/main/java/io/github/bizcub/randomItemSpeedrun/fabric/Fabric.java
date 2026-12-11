@@ -1,7 +1,8 @@
-package io.github.bizcub.randomItemSpeedrun.platform;
+package io.github.bizcub.randomItemSpeedrun.fabric;
 
 import io.github.bizcub.randomItemSpeedrun.RandomItemSpeedrun;
 import io.github.bizcub.randomItemSpeedrun.network.*;
+import io.github.bizcub.randomItemSpeedrun.platform.PlatformHooks;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;

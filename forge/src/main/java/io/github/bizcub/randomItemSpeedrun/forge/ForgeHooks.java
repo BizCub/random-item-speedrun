@@ -1,5 +1,6 @@
-package io.github.bizcub.randomItemSpeedrun.platform;
+package io.github.bizcub.randomItemSpeedrun.forge;
 
+import io.github.bizcub.randomItemSpeedrun.platform.PlatformHooks;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.fml.ModList;

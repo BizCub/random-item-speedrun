@@ -1,9 +1,10 @@
-package io.github.bizcub.randomItemSpeedrun.platform;
+package io.github.bizcub.randomItemSpeedrun.neoforge;
 
 import io.github.bizcub.randomItemSpeedrun.RandomItemSpeedrun;
 import io.github.bizcub.randomItemSpeedrun.client.RandomItemSpeedrunClient;
 import io.github.bizcub.randomItemSpeedrun.network.*;
 import io.github.bizcub.randomItemSpeedrun.util.Constants;
+import io.github.bizcub.randomItemSpeedrun.platform.PlatformHooks;
 import net.minecraft.client.Minecraft;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;

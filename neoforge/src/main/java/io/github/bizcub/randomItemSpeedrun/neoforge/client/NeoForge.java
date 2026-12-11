@@ -1,4 +1,4 @@
-package io.github.bizcub.randomItemSpeedrun.client.platform;
+package io.github.bizcub.randomItemSpeedrun.neoforge.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import io.github.bizcub.randomItemSpeedrun.client.RandomItemSpeedrunClient;
@@ -6,7 +6,7 @@ import io.github.bizcub.randomItemSpeedrun.client.config.ConfigHelperClient;
 import io.github.bizcub.randomItemSpeedrun.client.gui.GameStartScreen;
 import io.github.bizcub.randomItemSpeedrun.client.gui.ScaledItemPIPRenderer;
 import io.github.bizcub.randomItemSpeedrun.client.gui.ScaledItemRenderState;
-import io.github.bizcub.randomItemSpeedrun.platform.NeoForgeHooks;
+import io.github.bizcub.randomItemSpeedrun.neoforge.NeoForgeHooks;
 import io.github.bizcub.randomItemSpeedrun.platform.PlatformHooks;
 import io.github.bizcub.randomItemSpeedrun.util.Constants;
 import net.minecraft.client.Minecraft;
