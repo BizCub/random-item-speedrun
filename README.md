@@ -12,7 +12,7 @@ The mod has settings where you can change the HUD parameters (more customization
 
 ![preview](https://cdn.modrinth.com/data/le0FiAgt/images/caf8291d75e76e4833b9b84a645b15191769ba4f.png)
 
-Since version 2.0, the mod has been running on the server. This means all players can participate in the same run simultaneously. The name of the player who finds the item will also be saved in the run list.
+In multiplayer, all players on the server can participate in the same run. The run history records the name of the player who finds the target item.
 
 You can specify the difficulty of drop items in the mod settings:
 * **Easy** - items that don't require entering the Nether,
