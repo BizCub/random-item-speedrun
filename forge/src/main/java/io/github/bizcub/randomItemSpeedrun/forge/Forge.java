@@ -17,6 +17,7 @@ import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.network.Channel;
 import net.minecraftforge.network.ChannelBuilder;
@@ -69,12 +70,12 @@ public class Forge {
                     })
                     .build();
 
-    public Forge() {
+    public Forge(FMLJavaModLoadingContext context) {
         PlatformHooks.init(new ForgeHooks());
         RandomItemSpeedrun.init();
 
         if (FMLEnvironment.dist.isClient()) {
-            io.github.bizcub.randomItemSpeedrun.forge.client.Forge.init();
+            io.github.bizcub.randomItemSpeedrun.forge.client.Forge.init(context);
         }
     }
 
